@@ -1,0 +1,50 @@
+name: CI Tests
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: assets_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+        cache: 'pip'
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+
+    - name: Run pytest suite
+      env:
+        DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/assets_db
+        JWT_SECRET: testingsecretkeythatisatleast32byteslongtobecompletelysecure
+        ACCESS_TOKEN_EXPIRE_MINUTES: 60
+        ADMIN_USERNAME: admin
+        ADMIN_PASSWORD: adminpass
+      run: |
+        python -m pytest -v

@@ -1,0 +1,33 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+ENV/
+env/
+.env/
+
+# Environment configurations and secrets
+.env
+
+# SQLite local databases
+*.sqlite
+*.sqlite-journal
+*.db
+
+# Pytest & Coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+nosetests.xml
+coverage.xml
+*.cover
+
+# IDEs and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
